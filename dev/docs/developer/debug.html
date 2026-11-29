@@ -468,8 +468,9 @@
 <section id="how-to-build-mariadb-for-debugging">
 <h3><span class="section-number">9.1.1.2. </span>How to build MariaDB for debugging<a class="headerlink" href="#how-to-build-mariadb-for-debugging" title="Link to this heading">#</a></h3>
 <p>If you want to use MariaDB instead of MySQL, you can use <code class="docutils literal notranslate"><span class="pre">-DWITH_DEBUG=ON</span></code> too.</p>
-<p>Note that you need to remove <code class="docutils literal notranslate"><span class="pre">storage/mroonga/</span></code> (Mroonga bundled in
-MariaDB) before you build MariaDB.</p>
+<p>Note that you need to pass <code class="docutils literal notranslate"><span class="pre">-DPLUGIN_MROONGA=NO</span></code> to disable Mroonga
+bundled in MariaDB. If you don’t disable it, it’s used instead of
+Mroonga built by you.</p>
 <p>The procedure from download to build is the following:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/work/
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>~/work/
@@ -481,13 +482,13 @@ MariaDB) before you build MariaDB.</p>
 <span class="w">    </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n1<span class="k">)</span>
 <span class="gp">$ </span>wget<span class="w"> </span>https://downloads.mariadb.org/rest-api/mariadb/<span class="nv">$version</span>/mariadb-<span class="nv">$version</span>.tar.gz
 <span class="gp">$ </span>tar<span class="w"> </span>xf<span class="w"> </span>mariadb-<span class="nv">$version</span>.tar.gz
-<span class="gp">$ </span>rm<span class="w"> </span>-rf<span class="w"> </span>mariadb-<span class="nv">$version</span>/storage/mroonga
 <span class="gp">$ </span>cmake<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-Smariadb-<span class="nv">$version</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-Bmariadb-<span class="nv">$version</span>.build<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-GNinja<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span>/tmp/local<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DPLUGIN_MROONGA<span class="o">=</span>NO<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-DWITH_DEBUG<span class="o">=</span>ON
 <span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span>mariadb-<span class="nv">$version</span>.build
 </pre></div>

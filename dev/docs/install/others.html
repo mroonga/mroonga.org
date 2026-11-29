@@ -526,19 +526,19 @@ run some SQL statements to register Mroonga.</p>
 <section id="mariadb">
 <h3><span class="section-number">2.9.1.4. </span>MariaDB<a class="headerlink" href="#mariadb" title="Link to this heading">#</a></h3>
 <p>You can use MariaDB instead of MySQL.</p>
-<p>Note that you need to remove <code class="docutils literal notranslate"><span class="pre">storage/mroonga/</span></code> (Mroonga bundled in MariaDB) before you build MariaDB.</p>
+<p>Note that you need to pass <code class="docutils literal notranslate"><span class="pre">-DPLUGIN_MROONGA=NO</span></code> to disable Mroonga bundled in MariaDB. If you don’t disable it, it’s used instead of Mroonga built by you.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/src
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/src
 <span class="gp">$ </span>wget<span class="w"> </span>https://downloads.mariadb.org/rest-api/mariadb/11.4.3/mariadb-11.4.3.tar.gz
 <span class="gp">$ </span>tar<span class="w"> </span>xf<span class="w"> </span>mariadb-11.4.3.tar.gz
-<span class="gp">$ </span>rm<span class="w"> </span>-rf<span class="w"> </span>mariadb-11.4.3/storage/mroonga
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>-
 <span class="gp">$ </span>cmake<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-S<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/src/mariadb-11.4.3<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-B<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/build/mariadb-11.4.3<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-GNinja<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local
+<span class="w">    </span>-DCMAKE_INSTALL_PREFIX<span class="o">=</span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DPLUGIN_MROONGA<span class="o">=</span>NO
 <span class="gp">$ </span>cmake<span class="w"> </span>--build<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/build/mariadb-11.4.3
 <span class="gp">$ </span>cmake<span class="w"> </span>--install<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/local/build/mariadb-11.4.3
 </pre></div>
