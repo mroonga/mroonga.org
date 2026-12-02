@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>お知らせ - 16系 &#8212; Mroonga v16.17 documentation</title>
+    <title>お知らせ - 16系 &#8212; Mroonga v16.19 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ed4c099e"></script>
+    <script src="../_static/documentation_options.js?v=fc0160e5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/translations.js?v=4755f45a"></script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="ja"/>
-  <meta name="docsearch:version" content="16.17" />
+  <meta name="docsearch:version" content="16.19" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -145,8 +145,8 @@
       
     
     
-    <img src="../_static/mroonga.png" class="logo__image only-light" alt="Mroonga v16.17 documentation - Home"/>
-    <img src="../_static/mroonga.png" class="logo__image only-dark pst-js-only" alt="Mroonga v16.17 documentation - Home"/>
+    <img src="../_static/mroonga.png" class="logo__image only-light" alt="Mroonga v16.19 documentation - Home"/>
+    <img src="../_static/mroonga.png" class="logo__image only-dark pst-js-only" alt="Mroonga v16.19 documentation - Home"/>
   
   
 </a></div>
@@ -430,8 +430,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="news-16-series">
 <h1>お知らせ - 16系<a class="headerlink" href="#news-16-series" title="Link to this heading">#</a></h1>
-<section id="release-16-16">
-<span id="release-16-16-2026-11-26"></span><h2>16.16リリース - 2026-11-26<a class="headerlink" href="#release-16-16" title="Link to this heading">#</a></h2>
+<section id="release-16-18">
+<span id="release-16-18-2026-12-02"></span><h2>16.18リリース - 2026-12-02<a class="headerlink" href="#release-16-18" title="Link to this heading">#</a></h2>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p>このリリースでは、MySQL 8.4と9.7向けMroongaのDebian trixieパッケージを提供しません。現在、これらのパッケージは、依存関係の問題でインストールに失敗します。詳細は <a class="reference external" href="https://bugs.mysql.com/bug.php?id=120697">https://bugs.mysql.com/bug.php?id=120697</a> を参照してください。アップストリームでこの問題が解決されたら、再度パッケージを提供します。</p>
@@ -466,10 +466,17 @@
 <p>[<a class="reference external" href="https://github.com/mroonga/mroonga/issues/1274">GH-1274</a>][tmatenebrisさんの報告]</p>
 <p>ラッパーモードで、Mroongaは SELECT COUNT(*) などのキー読み込みに使用できるキーにFULLTEXTキーを含めていました。この場合、Mroongaは不正なキー番号をラップ先のハンドラに渡していました。その結果、範囲外読み取りが発生し、サーバーがクラッシュすることがありました。</p>
 </section>
+<section id="fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later">
+<h4><code class="docutils literal notranslate"><span class="pre">configure</span></code>がMariaDB 11以降を検出できないバグを修正しました<a class="headerlink" href="#fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later" title="Link to this heading">#</a></h4>
+<p>[<a class="reference external" href="https://github.com/mroonga/mroonga/issues/1283">GH-1283</a>][Kazuhikoさんの報告]</p>
+<p><code class="docutils literal notranslate"><span class="pre">configure</span></code>はMariaDBを<code class="docutils literal notranslate"><span class="pre">10.*</span></code>のバージョンパターンでのみ検出していました。そのため、MariaDB 11以降はMySQLとして扱われ、<code class="docutils literal notranslate"><span class="pre">-std=gnu++17</span></code>が使われませんでした。Mroongaは<code class="docutils literal notranslate"><span class="pre">std::string_view</span></code>にC++17が必要なため、ビルドに失敗していました。</p>
+<p>この問題は、<code class="docutils literal notranslate"><span class="pre">configure</span></code>を使うときのみ発生します。この問題を修正しましたが、Mroongaをビルドする際はGNUM Autotoolsではなく、CMakeを使うことをおすすめします。</p>
+</section>
 </section>
 <section id="thanks">
 <h3>感謝<a class="headerlink" href="#thanks" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Kazuhikoさん</p></li>
 <li><p>tmatenebrisさん</p></li>
 </ul>
 </section>
@@ -851,7 +858,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#release-16-16">16.16リリース - 2026-11-26</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#release-16-18">16.18リリース - 2026-12-02</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements">改良</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#added-support-for-ubuntu-26-04-resolute-raccoon">Ubuntu 26.04 (Resolute Raccoon) に対応</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#added-support-for-the-latest-versions-of-the-following-rdbmss">以下のRDBMSの最新版をサポート</a></li>
@@ -859,6 +866,7 @@
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixes">修正</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-a-bug-that-select-count-could-crash-the-server-with-a-fulltext-index">FULLTEXTインデックスがあるときに <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">COUNT(*)</span></code> でサーバーがクラッシュするバグを修正しました</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later"><code class="docutils literal notranslate"><span class="pre">configure</span></code>がMariaDB 11以降を検出できないバグを修正しました</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thanks">感謝</a></li>

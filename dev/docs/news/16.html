@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>News - 16 series &#8212; Mroonga v16.17 documentation</title>
+    <title>News - 16 series &#8212; Mroonga v16.19 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=dcbb9dca"></script>
+    <script src="../_static/documentation_options.js?v=cdf6f4b1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="16.17" />
+  <meta name="docsearch:version" content="16.19" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/mroonga.png" class="logo__image only-light" alt="Mroonga v16.17 documentation - Home"/>
-    <img src="../_static/mroonga.png" class="logo__image only-dark pst-js-only" alt="Mroonga v16.17 documentation - Home"/>
+    <img src="../_static/mroonga.png" class="logo__image only-light" alt="Mroonga v16.19 documentation - Home"/>
+    <img src="../_static/mroonga.png" class="logo__image only-dark pst-js-only" alt="Mroonga v16.19 documentation - Home"/>
   
   
 </a></div>
@@ -429,8 +429,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="news-16-series">
 <h1>News - 16 series<a class="headerlink" href="#news-16-series" title="Link to this heading">#</a></h1>
-<section id="release-16-16">
-<span id="release-16-16-2026-11-26"></span><h2>Release 16.16 - 2026-11-26<a class="headerlink" href="#release-16-16" title="Link to this heading">#</a></h2>
+<section id="release-16-18">
+<span id="release-16-18-2026-12-02"></span><h2>Release 16.18 - 2026-12-02<a class="headerlink" href="#release-16-18" title="Link to this heading">#</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>In this release, we do not provide Mroonga packages for Debian trixie for MySQL 8.4 and 9.7.
@@ -470,10 +470,20 @@ We will provide them again when this issue is resolved upstream.</p>
 In this case, Mroonga passed an invalid key number to the wrapped handler.
 It could cause an out-of-bounds read and crash the server.</p>
 </section>
+<section id="fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later">
+<h4>Fixed a bug that <code class="docutils literal notranslate"><span class="pre">configure</span></code> couldn’t detect MariaDB 11 or later<a class="headerlink" href="#fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later" title="Link to this heading">#</a></h4>
+<p>[<a class="reference external" href="https://github.com/mroonga/mroonga/issues/1283">GH-1283</a>][Reported by Kazuhiko]</p>
+<p><code class="docutils literal notranslate"><span class="pre">configure</span></code> detected MariaDB only by the <code class="docutils literal notranslate"><span class="pre">10.*</span></code> version pattern.
+So MariaDB 11 or later was treated as MySQL and <code class="docutils literal notranslate"><span class="pre">-std=gnu++17</span></code> wasn’t used.
+This caused a build failure because Mroonga requires C++17 for <code class="docutils literal notranslate"><span class="pre">std::string_view</span></code>.</p>
+<p>This issue only occurs when using <code class="docutils literal notranslate"><span class="pre">configure</span></code>.
+We have fixed this issue, but we recommend using CMake instead of GNU Autotools to build Mroonga.</p>
+</section>
 </section>
 <section id="thanks">
 <h3>Thanks<a class="headerlink" href="#thanks" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Kazuhiko</p></li>
 <li><p>tmatenebris</p></li>
 </ul>
 </section>
@@ -881,7 +891,7 @@ However, this behavior was neither documented nor tested, so support for it has 
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#release-16-16">Release 16.16 - 2026-11-26</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#release-16-18">Release 16.18 - 2026-12-02</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#improvements">Improvements</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#added-support-for-ubuntu-26-04-resolute-raccoon">Added support for Ubuntu 26.04 (Resolute Raccoon)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#added-support-for-the-latest-versions-of-the-following-rdbmss">Added support for the latest versions of the following RDBMSs</a></li>
@@ -889,6 +899,7 @@ However, this behavior was neither documented nor tested, so support for it has 
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixes">Fixes</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-a-bug-that-select-count-could-crash-the-server-with-a-fulltext-index">Fixed a bug that <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">COUNT(*)</span></code> could crash the server with a FULLTEXT index</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-a-bug-that-configure-couldn-t-detect-mariadb-11-or-later">Fixed a bug that <code class="docutils literal notranslate"><span class="pre">configure</span></code> couldn’t detect MariaDB 11 or later</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thanks">Thanks</a></li>
